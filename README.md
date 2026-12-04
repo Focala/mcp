@@ -28,7 +28,7 @@ Ask in plain language once connected, for example:
 - Which pages get the most AI referral traffic in GA4 this month?
 - Which Search Console queries lost clicks while impressions grew?
 - What content should we create next for AEO and AI SEO?
-- What questions and objections do buyers raise most on sales calls?
+- What themes and objections show up most in our buyer insights?
 
 ## Setup
 
@@ -123,7 +123,7 @@ Available to any authorized role on the connection:
 | `list_prompts` | Monitored prompts, tags, and observed answers |
 | `get_evidence` | Supporting evidence for prompt runs |
 | `list_recommendations` | Recommendations, reasoning, and estimated impact |
-| `get_buyer_insights` | Themes, objections, and excerpts from buyer conversations (not raw recordings or contacts) |
+| `get_buyer_insights` | Themes, objections, and excerpts from buyer conversations (not contact-level data) |
 | `list_content` | Tracked content pages |
 | `get_content_performance` | Content pickup and traffic metrics |
 | `get_traffic` | AI referral, organic, and Search Console totals |
@@ -155,7 +155,7 @@ Writes require an **`idempotencyKey`**. Updates need the record's latest **`expe
 
 ## Integrations
 
-These connect inside Focala (they are not separate MCP servers): GA4, Google Search Console, HubSpot, Salesforce, Gong, Fathom, Fireflies, and more.
+Live Google Analytics 4 and Google Search Console connect inside Focala (they are not separate MCP servers). Use `get_ga4_report` and `get_search_console_report` for those datasets.
 
 ## Links
 
