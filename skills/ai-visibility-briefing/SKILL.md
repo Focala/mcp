@@ -52,7 +52,7 @@ Use the brand name and the exact date range (current and previous) in the title.
 2. **Coverage** — observed vs analyzed runs, freshness, and any warnings. State gaps explicitly.
 3. **Brand visibility** — current vs previous visibility score, mentions, answer presence, and average rank when ranked. Call out the trend direction in score points and percentage points, not as causal claims.
 4. **By engine and by prompt** — a short table of the biggest gains and losses, each with a coverage caveat if warnings exist.
-5. **Share versus competitors** — a comparison table of visibility and answer presence for the brand and named competitors on **monitored prompts only**. Focala has no market-wide share-of-voice metric; if the user asked for "share of voice," use this table and say so. Never present it as category or market share.
+5. **Share versus competitors** — a comparison table of visibility and answer presence for the brand and named competitors on **monitored prompts only**. When `get_share_of_voice` is available, include it; otherwise use this table and say it is monitored-prompt evidence, not category or market share.
 6. **Citations** — top domains, ownership, and notable competitor-owned or third-party sources.
 7. **Recommended actions** — up to 5 items from `list_recommendations`, each with type, reason, and estimated (not measured) impact. Do not create tasks unless the user asks and confirms (see the opportunity-planner skill).
 8. **Open questions** — missing coverage, unconfigured engines, or empty recommendation lists.

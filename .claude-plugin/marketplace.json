@@ -11,8 +11,8 @@
     {
       "name": "focala",
       "source": "./",
-      "description": "Agent Skills for AI visibility briefings, competitor gaps, opportunity planning, and AI traffic reports, plus the hosted Focala MCP server.",
-      "version": "1.0.0",
+      "description": "Agent Skills for AI visibility get-started, briefings, competitor radar, engine scorecards, missing prompts, content refresh, launch tracking, migrations, and AI traffic reports, plus the hosted Focala MCP server.",
+      "version": "1.1.0",
       "author": {
         "name": "Focala",
         "url": "https://focala.ai"

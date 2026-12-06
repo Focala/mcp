@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "focala": {
+      "url": "https://app.focala.ai/api/mcp"
+    }
+  }
+}

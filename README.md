@@ -28,7 +28,7 @@ Ask in plain language once connected, for example:
 - Which pages get the most AI referral traffic in GA4 this month?
 - Which Search Console queries lost clicks while impressions grew?
 - What content should we create next for AEO and AI SEO?
-- What questions and objections do buyers raise most on sales calls?
+- Which prompts mention competitors when our brand is absent?
 
 ## Setup
 
@@ -89,24 +89,34 @@ Any client that supports **Streamable HTTP** and **OAuth** can use `https://app.
 
 ## Skills
 
-Customer Agent Skills and client helpers live under [`skills/`](skills/). Each skill calls only the tools listed below. The same four names are also MCP prompts (`prompts/list` / `prompts/get`) with optional `startDate` / `endDate` (YYYY-MM-DD, both or neither; no `period` enum), `focus`, and `competitor` on the gap analysis prompt. Briefings without dates should pass an explicit 7-day window; other range tools default to the last 30 complete UTC days when dates are omitted. GA4 and Search Console tool calls always require both dates.
+Customer Agent Skills and client helpers live under [`skills/`](skills/). Each skill calls only the tools listed below. Matching MCP prompts (`prompts/list` / `prompts/get`) use optional `startDate` / `endDate` (YYYY-MM-DD, both or neither; no `period` enum), `focus`, and `competitor` where noted. Briefings and weekly pulses without dates should pass an explicit 7-day window; other range tools default to the last 30 complete UTC days when dates are omitted. GA4 and Search Console tool calls always require both dates.
 
 | Skill / MCP prompt | One-liner |
 | --- | --- |
-| [`ai-visibility-briefing`](skills/ai-visibility-briefing/SKILL.md) | Weekly / period AI visibility briefing: mentions, citations, trends, share vs competitors, next actions. |
+| [`get-started`](skills/get-started/SKILL.md) | Connect a workspace and summarize what data is already available. |
+| [`weekly-pulse`](skills/weekly-pulse/SKILL.md) | Short weekly AI visibility pulse (lighter than a full briefing). |
+| [`ai-visibility-briefing`](skills/ai-visibility-briefing/SKILL.md) | Period AI visibility briefing: mentions, citations, trends, share vs competitors, next actions. |
+| [`competitor-radar`](skills/competitor-radar/SKILL.md) | Competitor movement and ranking changes on monitored prompts. |
 | [`competitor-gap-analysis`](skills/competitor-gap-analysis/SKILL.md) | Where competitors are cited or mentioned and your brand is not; prompts to target. |
+| [`engine-scorecard`](skills/engine-scorecard/SKILL.md) | Per-engine visibility scorecard across configured answer engines. |
+| [`missing-prompts`](skills/missing-prompts/SKILL.md) | Prompts where competitors are mentioned but the brand is not, plus citation-gap domains (`get_visibility_gaps`). |
+| [`content-refresh`](skills/content-refresh/SKILL.md) | Pages and topics to refresh for AI visibility and citations. |
+| [`launch-tracker`](skills/launch-tracker/SKILL.md) | Before/after visibility around a launch or campaign window. |
 | [`opportunity-planner`](skills/opportunity-planner/SKILL.md) | Content and prompt action plan; writes prompts/tasks only after you confirm. |
 | [`ai-traffic-report`](skills/ai-traffic-report/SKILL.md) | AI-assistant referral traffic (Focala + GA4) with a separate Search Console organic section. |
+| [`migrate-from-another-tool`](skills/migrate-from-another-tool/SKILL.md) | Import prompts and competitors from another AI visibility tool after confirmation. |
 
 **Install**
 
-- **Claude Code:** `claude plugin marketplace add Focala/mcp` then `claude plugin install focala@focala-mcp`, or `claude --plugin-dir` on a checkout. The plugin bundles the four skills and the remote MCP server.
-- **Cursor:** copy [`skills/cursor/visibility-briefing.mdc`](skills/cursor/visibility-briefing.mdc) to `.cursor/rules/`, and optionally the four `SKILL.md` folders as Cursor skills; connect MCP as above.
+- **Claude Code:** `claude plugin marketplace add Focala/mcp` then `claude plugin install focala@focala-mcp`, or `claude --plugin-dir` on a checkout. The plugin bundles the skills and the remote MCP server.
+- **Cursor:** install from the marketplace plugin (see [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) and root [`mcp.json`](mcp.json)), or connect MCP as above and use the `skills/*/SKILL.md` folders. Optional rule: [`skills/cursor/visibility-briefing.mdc`](skills/cursor/visibility-briefing.mdc).
 - **ChatGPT:** paste [`skills/chatgpt/visibility-briefing-instructions.md`](skills/chatgpt/visibility-briefing-instructions.md) into app / GPT instructions; use [`skills/starter-prompts.md`](skills/starter-prompts.md) for examples.
 
 See [`skills/README.md`](skills/README.md) for packaging details.
 
-## Tools (22)
+## Tools
+
+The hosted server exposes the tools below (exact set can grow as the server ships new capabilities). Prefer `tools/list` on a live connection when you need the current inventory.
 
 ### Read tools
 
@@ -115,8 +125,10 @@ Available to any authorized role on the connection:
 | Tool | Description |
 | --- | --- |
 | `get_workspace_context` | Connected workspace, permissions, brand context, and available filters |
-| `get_visibility` | Brand visibility time series with previous-period comparison |
+| `get_visibility` | Brand visibility time series with previous-period comparison (may include sentiment and position when the server returns them) |
 | `get_visibility_breakdown` | Breakdown by prompt, engine, category, and competitors |
+| `get_visibility_gaps` | Prompts where competitors are mentioned but the brand is not, plus citation-gap domains |
+| `get_share_of_voice` | Share-of-voice style comparison on monitored prompts when the server exposes it |
 | `get_coverage_health` | Observation coverage, freshness, and missing data |
 | `get_competitors` | Competitor rankings and details |
 | `get_sources` | Cited domains and pages: list, compare, or inspect |
@@ -132,6 +144,7 @@ Available to any authorized role on the connection:
 | `list_tasks` | Organization tasks |
 | `get_task` | One task and its current version |
 | `list_assignees` | Eligible assignees, names, and IDs |
+| `check_ai_readiness` | Free AI readiness check (may be available without a signed-in workspace when the server exposes it) |
 
 ### Write tools
 
@@ -155,7 +168,7 @@ Writes require an **`idempotencyKey`**. Updates need the record's latest **`expe
 
 ## Integrations
 
-These connect inside Focala (they are not separate MCP servers): GA4, Google Search Console, HubSpot, Salesforce, Gong, Fathom, Fireflies, and more.
+These connect inside Focala (they are not separate MCP servers): GA4, Google Search Console, and other workspace integrations configured in the Focala app.
 
 ## Links
 
