@@ -74,7 +74,7 @@ The prompts in `starter-prompts.md` are safe for public MCP docs and directory �
 ## Tool notes the skills already work around
 
 - Dates are `startDate` / `endDate` only (both or neither). There is no tool `period` enum. `nextPage` is a response field; pagination inputs are `page` / `limit`.
-- `get_visibility` accepts only dates, `engineIds`, `categories`, and `granularity` — not breakdown filters. Sentiment and position fields may appear when the server returns them.
+- `get_visibility` accepts only dates, `engineIds`, `categories`, and `granularity` — not breakdown filters. Position fields may appear when the server returns them.
 - `get_visibility_breakdown` uses `promptIds` (array), not `promptId`.
 - `get_visibility_gaps` and `get_share_of_voice` are newer read tools; if a connection does not advertise them yet, skills skip those sections instead of inventing data.
 - `check_ai_readiness` is a free readiness check the server may expose without a signed-in workspace.

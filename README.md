@@ -125,7 +125,7 @@ Available to any authorized role on the connection:
 | Tool | Description |
 | --- | --- |
 | `get_workspace_context` | Connected workspace, permissions, brand context, and available filters |
-| `get_visibility` | Brand visibility time series with previous-period comparison (may include sentiment and position when the server returns them) |
+| `get_visibility` | Brand visibility time series with previous-period comparison (may include position when the server returns it) |
 | `get_visibility_breakdown` | Breakdown by prompt, engine, category, and competitors |
 | `get_visibility_gaps` | Prompts where competitors are mentioned but the brand is not, plus citation-gap domains |
 | `get_share_of_voice` | Share-of-voice style comparison on monitored prompts when the server exposes it |
