@@ -7,7 +7,7 @@ alwaysApply: false
 
 Use this rule when the user wants a weekly or period briefing on AI visibility, or asks how their brand appears in AI answers. Call only Focala MCP tools. The server URL is `https://app.focala.ai/api/mcp` (OAuth). One connection is one workspace.
 
-Clients that support MCP prompts can invoke `ai-visibility-briefing` with optional `startDate`, `endDate`, and `focus`. Related: `competitor-gap-analysis`, `opportunity-planner`, `ai-traffic-report`.
+Clients that support MCP prompts can invoke `ai-visibility-briefing` with optional `startDate`, `endDate`, and `focus`. Related: `weekly-pulse`, `competitor-radar`, `competitor-gap-analysis`, `engine-scorecard`, `missing-prompts`, `content-refresh`, `launch-tracker`, `opportunity-planner`, `ai-traffic-report`, `get-started`.
 
 ## Rules
 
@@ -42,7 +42,7 @@ Title the briefing with the brand and the current vs previous dates. Include:
 2. Coverage (observed vs analyzed runs, freshness, warnings).
 3. Brand visibility, mentions, answer presence, average rank when ranked, current vs previous (score points and percentage points; no causal claims).
 4. Largest prompt and engine gains/losses, qualified if warnings exist.
-5. Share versus competitors: visibility and answer presence for the brand and named competitors on **monitored prompts only**. There is no market-wide share-of-voice metric; say so if the user asked for share of voice.
+5. Share versus competitors: visibility and answer presence for the brand and named competitors on **monitored prompts only**. Use `get_share_of_voice` when the server exposes it; otherwise say the comparison is monitored-prompt visibility only.
 6. Top cited domains and ownership.
 7. Up to 5 recommendations, impact labeled as estimated. Do not file tasks unless confirmed.
 8. Open questions and 2–3 follow-ups (competitor gaps, AI traffic, opportunity plan).

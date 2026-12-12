@@ -1,0 +1,23 @@
+{
+  "name": "focala",
+  "description": "AI visibility skills for AEO/GEO/SEO: get started, briefings, competitor radar, engine scorecards, missing prompts, content refresh, launch tracking, migrations, and AI referral traffic via the Focala remote MCP server.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Focala"
+  },
+  "homepage": "https://focala.ai",
+  "repository": "https://github.com/Focala/mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "aeo",
+    "geo",
+    "seo",
+    "ai-visibility",
+    "focala",
+    "answer-engines",
+    "ga4",
+    "search-console"
+  ],
+  "logo": "assets/focala-icon-400.png"
+}
