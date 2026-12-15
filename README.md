@@ -145,14 +145,13 @@ Available to any authorized role on the connection:
 | `get_task` | One task and its current version |
 | `list_assignees` | Eligible assignees, names, and IDs |
 | `check_ai_readiness` | Free AI readiness check (may be available without a signed-in workspace when the server exposes it) |
-| `send_request_to_focala` | Send a bug report, feature request, or question to the Focala team (`type`: bug, feature, or question; `title`; `details`; optional related tool or page). Workspace name and domain are attached automatically; no personal details collected. Returns a short confirmation with a request id |
 | `get_my_requests` | List this workspace's requests with status (`open` / `in progress` / `shipped` / `closed`) and any updates from the Focala team; optional `status` filter |
 
 When the Focala team posts an update on a request, it shows up as one short line on your next Focala tool result (not a real-time push notification).
 
 ### Write tools
 
-Require manage access on the connection plus an editor or admin role:
+Require manage access on the connection plus an editor or admin role, except `send_request_to_focala` (available to every role, including viewers):
 
 | Tool | Description |
 | --- | --- |
@@ -160,6 +159,7 @@ Require manage access on the connection plus an editor or admin role:
 | `update_prompt` | Update a prompt and/or replace its tags |
 | `create_task` | Create and optionally assign a task |
 | `update_task` | Update task details, assignment, or status |
+| `send_request_to_focala` | Send a bug report, feature request, or question to the Focala team (`type`: bug, feature, or question; `title`; `details`; optional related tool or page). Workspace name and domain are attached automatically; no personal details collected. Returns a short confirmation with a request id. Available to every role, including viewers |
 
 Writes require an **`idempotencyKey`**. Updates need the record's latest **`expectedUpdatedAt`**.
 
