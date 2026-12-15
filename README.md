@@ -114,7 +114,7 @@ Customer Agent Skills and client helpers live under [`skills/`](skills/). Each s
 
 See [`skills/README.md`](skills/README.md) for packaging details.
 
-## Tools
+## Tools (27)
 
 The hosted server exposes the tools below (exact set can grow as the server ships new capabilities). Prefer `tools/list` on a live connection when you need the current inventory.
 
@@ -145,6 +145,10 @@ Available to any authorized role on the connection:
 | `get_task` | One task and its current version |
 | `list_assignees` | Eligible assignees, names, and IDs |
 | `check_ai_readiness` | Free AI readiness check (may be available without a signed-in workspace when the server exposes it) |
+| `send_request_to_focala` | Send a bug report, feature request, or question to the Focala team (`type`: bug, feature, or question; `title`; `details`; optional related tool or page). Workspace name and domain are attached automatically; no personal details collected. Returns a short confirmation with a request id |
+| `get_my_requests` | List this workspace's requests with status (`open` / `in progress` / `shipped` / `closed`) and any updates from the Focala team; optional `status` filter |
+
+When the Focala team posts an update on a request, it shows up as one short line on your next Focala tool result (not a real-time push notification).
 
 ### Write tools
 
