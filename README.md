@@ -135,7 +135,7 @@ Available to any authorized role on the connection:
 | `list_prompts` | Monitored prompts, tags, and observed answers |
 | `get_evidence` | Supporting evidence for prompt runs |
 | `list_recommendations` | Recommendations, reasoning, and estimated impact |
-| `get_buyer_insights` | Themes, objections, and excerpts from buyer conversations (not raw recordings or contacts) |
+| `get_buyer_insights` | Themes, objections, and excerpts from buyer conversations (not contact-level data) |
 | `list_content` | Tracked content pages |
 | `get_content_performance` | Content pickup and traffic metrics |
 | `get_traffic` | AI referral, organic, and Search Console totals |
