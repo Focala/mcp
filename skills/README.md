@@ -69,7 +69,7 @@ This repository is also packaged as a Cursor plugin (see [`.cursor-plugin/plugin
 
 ### Docs and directories
 
-The prompts in `starter-prompts.md` are safe for public MCP docs and directory “example prompts” fields. They do not promise tools that do not exist (no email send, prompt deletion, or immediate monitoring runs).
+The prompts in `starter-prompts.md` are safe for public MCP docs and directory “example prompts” fields. They do not promise email sending. Prompt deletion (`delete_prompts`) and immediate analysis (`run_prompt_analysis`, which spends credits) are real write tools and are not starter-prompt examples.
 
 ## Tool notes the skills already work around
 
@@ -84,9 +84,9 @@ The prompts in `starter-prompts.md` are safe for public MCP docs and directory �
 - GA4 filters use `{dimension, values, matchType?, caseSensitive?}`; GSC filters use `{dimension, expression, operator?}`.
 - `create_prompt` needs `text` + `idempotencyKey`; `update_prompt` needs `id`, `idempotencyKey`, `expectedUpdatedAt`.
 - `get_task` takes only `taskId`; `list_assignees` takes only `page` / `limit`.
-- This repo documents no competitor create/update tool; migration skill uses `create_prompt` after confirmation and directs competitor adds to a live competitor write tool only if advertised, otherwise the Focala app.
+- Competitor writes on the live server are `create_competitors`, `update_competitor`, `delete_competitors`, and `review_discovered_competitor`. The migration skill calls `create_prompt` and `create_competitors` only after confirmation. Each competitor needs `name` and `domain`.
 - `create_prompt` does not start an analysis run.
 - `get_competitors` citation opportunities exclude social hosts; skills route those questions to `get_sources`.
 - GA4 source names are not aliased; the traffic skill discovers live `sessionSource` values first.
 - GA4 and Search Console may be unlinked (`not_configured`, `not_connected`, `property_missing`).
-- Write tools are hidden for viewers and read-only connections.
+- Write tools are hidden for viewers and read-only connections, except `send_request_to_focala`, which is available to every authenticated role, including viewers.

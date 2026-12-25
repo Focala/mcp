@@ -120,7 +120,7 @@ The hosted server exposes 65 tools (exact set can grow as the server ships new c
 
 ### Read tools
 
-Available to any authorized role on the connection:
+Available to any authorized role on the connection, except `get_integration_connect_link` (admin only):
 
 | Tool | Description |
 | --- | --- |

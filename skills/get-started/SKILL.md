@@ -12,7 +12,7 @@ Help the user connect a Focala workspace and see what data is already available.
 - Call `get_workspace_context` first, after the user is signed in.
 - Do not invent workspace facts, competitors, integrations, credits, or results.
 - Asking a question does not start a new monitoring run. Answers use existing workspace observations.
-- Write tools (`create_prompt`, `update_prompt`, `create_task`, `update_task`, and other write tools) require manage access and an editor or admin role. If this connection is view-only, say so and do not attempt a write.
+- Write tools (`create_prompt`, `update_prompt`, `create_task`, `update_task`, and other write tools except `send_request_to_focala`) require manage access and an editor or admin role. If this connection is view-only, say so and do not attempt those writes. `send_request_to_focala` is available to every authenticated role, including viewers.
 - If a tool returns an auth error, ask the user to sign in to Focala again.
 - If GA4 or Search Console is not linked, say that section is unavailable rather than filling it in.
 
