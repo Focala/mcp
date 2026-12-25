@@ -1,8 +1,8 @@
 {
   "name": "focala",
-  "displayName": "Focala",
-  "version": "1.1.0",
-  "description": "AI visibility skills for AEO/GEO/SEO: get started, briefings, competitor radar, engine scorecards, missing prompts, content refresh, launch tracking, migrations, and AI referral traffic via the Focala MCP server.",
+  "displayName": "Focala: AEO, GEO & SEO AI Visibility",
+  "version": "1.1.1",
+  "description": "AEO, GEO & SEO skills for AI search visibility: briefings, competitor gaps, citations, share of voice, missing prompts, content refresh, and AI referral traffic via the Focala MCP server.",
   "author": {
     "name": "Focala",
     "url": "https://focala.ai"
@@ -12,11 +12,25 @@
   "license": "MIT",
   "keywords": [
     "mcp",
+    "focala",
     "aeo",
     "geo",
     "seo",
     "ai-visibility",
-    "focala"
+    "ai visibility",
+    "ai search",
+    "ai search visibility",
+    "answer engine optimization",
+    "generative engine optimization",
+    "brand mentions",
+    "citations",
+    "share of voice",
+    "chatgpt seo",
+    "llm seo",
+    "agent readiness",
+    "answer-engines",
+    "ga4",
+    "search-console"
   ],
   "documentationUrl": "https://app.focala.ai/docs/mcp.html",
   "supportUrl": "https://focala.ai/contact",

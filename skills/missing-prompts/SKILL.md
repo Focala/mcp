@@ -1,6 +1,6 @@
 ---
 name: missing-prompts
-description: Use when the user wants prompts where competitors are mentioned in AI answers but the brand is not, citation-gap domains for those gaps, or a "missing prompts" / visibility-gaps list. Prefers the read-only get_visibility_gaps tool. Use competitor-gap-analysis for a broader competitor memo, and opportunity-planner to create prompts after confirmation.
+description: Use when the user wants prompts where competitors are mentioned in AI answers but the brand is not, citation-gap domains for those gaps, or a "missing prompts" / visibility-gaps list showing where the brand is absent in AI search (AEO, GEO, SEO). Prefers the read-only get_visibility_gaps tool. Use competitor-gap-analysis for a broader competitor memo, and opportunity-planner to create prompts after confirmation.
 ---
 
 # Missing prompts and citation gaps
