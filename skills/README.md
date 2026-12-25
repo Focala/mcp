@@ -1,6 +1,6 @@
 # Focala customer MCP skills
 
-Customer-facing skills for the hosted Focala MCP server (`https://app.focala.ai/api/mcp`, OAuth, Streamable HTTP). They teach an agent how to run marketer jobs with the [27 tools](../README.md#tools-27) documented in the root README. Prefer `tools/list` on a live connection when the exact inventory matters.
+Customer-facing skills for the hosted Focala MCP server (`https://app.focala.ai/api/mcp`, OAuth, Streamable HTTP). They teach an agent how to run marketer jobs with the Focala MCP tools ([65 tools](../README.md#tools-65) on the live server). Prefer `tools/list` on a live connection when the exact inventory matters.
 
 Buyer insights (`get_buyer_insights`) cover themes and objections from buyer conversations. There is no pipeline or deal-attribution tool on this server.
 

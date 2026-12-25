@@ -1,6 +1,6 @@
 ---
 name: opportunity-planner
-description: Use when the user wants a content or prompt action plan from Focala recommendations, buyer insights, and visibility gaps, or asks you to create monitored prompts or tasks. Always confirm with the user before calling create_prompt, update_prompt, create_task, or update_task.
+description: Use when the user wants a content or prompt action plan to improve AI search visibility, AEO, GEO or SEO, built from Focala recommendations, buyer insights, and visibility gaps, or asks you to create monitored prompts or tasks. Always confirm with the user before calling create_prompt, update_prompt, create_task, or update_task.
 ---
 
 # Content and prompt opportunity planner

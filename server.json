@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.focala/mcp",
-  "title": "Focala",
-  "description": "AEO, GEO & SEO AI visibility: brand mentions, citations, GA4, GSC & buyer insights.",
-  "version": "1.0.1",
+  "title": "Focala: AEO, GEO & SEO AI Visibility",
+  "description": "AEO, GEO & SEO AI search visibility: brand mentions, citations, share of voice & buyer insights.",
+  "version": "1.0.2",
   "websiteUrl": "https://app.focala.ai/docs/mcp.html",
   "remotes": [
     {

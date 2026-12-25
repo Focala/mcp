@@ -1,6 +1,6 @@
 ---
 name: migrate-from-another-tool
-description: Use when the user wants to import tracked prompts or competitors from another AI visibility tool (Peec AI, Profound, Otterly, Scrunch, AthenaHQ, or similar), pastes an export CSV or a list, or asks how to move monitoring into Focala. Do not use this for a visibility briefing, gap analysis, or traffic report.
+description: Use when the user wants to import tracked prompts or competitors from another AI visibility, AEO, GEO or SEO monitoring tool (Peec AI, Profound, Otterly, Scrunch, AthenaHQ, or similar), pastes an export CSV or a list, or asks how to move AI search monitoring into Focala. Do not use this for a visibility briefing, gap analysis, or traffic report.
 ---
 
 # Migrate prompts and competitors into Focala

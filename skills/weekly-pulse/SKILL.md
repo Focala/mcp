@@ -1,6 +1,6 @@
 ---
 name: weekly-pulse
-description: Use when the user wants a short weekly AI visibility pulse, a lightweight check-in, or "how did we do this week" without a full briefing. Do not use this for deep competitor-gap analysis, opportunity planning, traffic reports, or first-time setup (use those dedicated skills instead).
+description: Use when the user wants a short weekly AI visibility pulse on AEO, GEO and SEO performance in AI search, a lightweight check-in, or "how did we do this week" without a full briefing. Do not use this for deep competitor-gap analysis, opportunity planning, traffic reports, or first-time setup (use those dedicated skills instead).
 ---
 
 # Weekly AI visibility pulse

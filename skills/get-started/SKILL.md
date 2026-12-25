@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: Use when the user just installed the Focala plugin, asks how to connect or get started, or wants a first look at their workspace before a briefing or analysis. Do not use this for a full visibility briefing, competitor-gap analysis, opportunity plan, or AI-traffic report — those have their own skills.
+description: Use when the user just installed the Focala plugin, asks how to connect or get started with Focala for AEO, GEO, SEO or AI search visibility, or wants a first look at their workspace before a briefing or analysis. Do not use this for a full visibility briefing, competitor-gap analysis, opportunity plan, or AI-traffic report — those have their own skills.
 ---
 
 # Get started with Focala
