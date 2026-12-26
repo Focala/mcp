@@ -1,6 +1,6 @@
 ---
 name: content-refresh
-description: Use when the user wants to know which pages or topics to refresh for AI visibility, content that is losing citations or pickup, or a content-refresh plan tied to Focala recommendations. Do not use this for a full traffic report (ai-traffic-report) or to create tasks/prompts without confirmation (opportunity-planner).
+description: Use when the user wants to know which pages or topics to refresh for AI visibility, AEO, GEO or SEO, content that is losing AI citations or pickup, or a content-refresh plan tied to Focala recommendations. Do not use this for a full traffic report (ai-traffic-report) or to create tasks/prompts without confirmation (opportunity-planner).
 ---
 
 # Content refresh opportunities

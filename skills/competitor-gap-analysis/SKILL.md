@@ -1,6 +1,6 @@
 ---
 name: competitor-gap-analysis
-description: Use when the user wants to find where competitors are mentioned or cited in AI answers and the user's brand is not, identify prompt gaps, citation opportunities, or prompts to start monitoring. Trigger on "competitor gaps," "who beats us," "where are we missing," or "prompts to target."
+description: Use when the user wants to find where competitors are mentioned or cited in AI answers and the user's brand is not, identify prompt gaps, citation opportunities, or prompts to target for AEO, GEO and SEO. Trigger on "competitor gaps," "who beats us," "where are we missing," "why does ChatGPT recommend my competitor," or "prompts to target."
 ---
 
 # Competitor gap analysis

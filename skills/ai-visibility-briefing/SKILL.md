@@ -1,6 +1,6 @@
 ---
 name: ai-visibility-briefing
-description: Use when the user wants a weekly or period AI visibility briefing, a performance summary, or asks how their brand is showing up in AI answers — mentions, citations, trends, share versus competitors, and recommended next actions. Start here for "weekly report," "how are we doing in AI search," or "visibility overview."
+description: Use when the user wants a weekly or period AI search visibility briefing for AEO (answer engine optimization), GEO (generative engine optimization) or SEO, a performance summary, or asks how their brand is showing up in AI answers — mentions, citations, trends, share of voice versus competitors, and recommended next actions. Start here for "weekly report," "how are we doing in AI search," "AEO report," "GEO report," or "visibility overview."
 ---
 
 # AI visibility briefing

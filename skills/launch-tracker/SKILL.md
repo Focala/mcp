@@ -1,6 +1,6 @@
 ---
 name: launch-tracker
-description: Use when the user wants to track AI visibility around a product launch, campaign, feature release, or announcement window — before/after comparison, engine pickup, citations, and competitor response. Do not use this for routine weekly pulses, full gap analysis, or GA4-only traffic reports.
+description: Use when the user wants to track AI visibility and AI search citations around a product launch, campaign, feature release, or announcement window — before/after comparison for AEO, GEO or SEO, engine pickup, citations, and competitor response. Do not use this for routine weekly pulses, full gap analysis, or GA4-only traffic reports.
 ---
 
 # Launch and campaign tracker

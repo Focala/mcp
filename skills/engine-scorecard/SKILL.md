@@ -1,6 +1,6 @@
 ---
 name: engine-scorecard
-description: Use when the user wants a per-engine AI visibility scorecard (ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews, and other configured engines), engine comparison, or "where do we win or lose by model." Do not use this for GA4 traffic, opportunity planning, or first-time setup.
+description: Use when the user wants a per-engine AI visibility scorecard (ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews, and other configured engines) for AEO, GEO or SEO, an engine comparison, or "where do we win or lose by model." Do not use this for GA4 traffic, opportunity planning, or first-time setup.
 ---
 
 # Engine scorecard

@@ -1,6 +1,6 @@
 ---
 name: competitor-radar
-description: Use when the user wants a focused competitor movement check, ranking changes, or "who gained on us this week" in AI answers. Prefer this for a radar-style snapshot; use competitor-gap-analysis for deep prompt and citation gap work, and missing-prompts for competitor-mentioned / brand-absent gaps via get_visibility_gaps.
+description: Use when the user wants a focused competitor movement check, ranking changes, or "who gained on us this week" in AI answers, for AI search visibility, AEO, GEO or SEO competitor tracking. Prefer this for a radar-style snapshot; use competitor-gap-analysis for deep prompt and citation gap work, and missing-prompts for competitor-mentioned / brand-absent gaps via get_visibility_gaps.
 ---
 
 # Competitor radar

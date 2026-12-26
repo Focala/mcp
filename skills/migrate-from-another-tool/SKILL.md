@@ -1,6 +1,6 @@
 ---
 name: migrate-from-another-tool
-description: Use when the user wants to import tracked prompts or competitors from another AI visibility tool (Peec AI, Profound, Otterly, Scrunch, AthenaHQ, or similar), pastes an export CSV or a list, or asks how to move monitoring into Focala. Do not use this for a visibility briefing, gap analysis, or traffic report.
+description: Use when the user wants to import tracked prompts or competitors from another AI visibility, AEO, GEO or SEO monitoring tool (Peec AI, Profound, Otterly, Scrunch, AthenaHQ, or similar), pastes an export CSV or a list, or asks how to move AI search monitoring into Focala. Do not use this for a visibility briefing, gap analysis, or traffic report.
 ---
 
 # Migrate prompts and competitors into Focala
@@ -10,14 +10,14 @@ Help the user bring monitored prompts and competitors from another AI visibility
 ## Operating rules
 
 - Call `get_workspace_context` first. One connection is one workspace. Read `canManage`, `role`, and `access` — they are real.
-- Write tools require **manage** access and an **editor or admin** role. If the connection is view-only, still normalize and preview the import, then stop before writing.
-- **Never call** `create_prompt`, `update_prompt`, or any competitor write tool until the user explicitly confirms the exact preview list. A draft or "looks good" without confirmation of which rows to create is not enough.
-- `create_prompt` requires `text` and `idempotencyKey` (UUID). It does not start an analysis run; new prompts join the normal monitoring schedule.
-- This repo documents no competitor create/update tool. Prefer a competitor write tool only if the live MCP server advertises one. Otherwise tell the user to add competitors in the Focala app after confirming the list, and only create prompts via `create_prompt`.
+- Write tools used here require **manage** access and an **editor or admin** role. If the connection is view-only, still normalize and preview the import, then stop before writing. `send_request_to_focala` is the exception: every authenticated role, including viewers, can call it, and this skill does not use it to import data.
+- **Never call** `create_prompt`, `update_prompt`, `create_competitors`, or any other competitor write until the user explicitly confirms the exact preview list. A draft or "looks good" without confirmation of which rows to create is not enough.
+- `create_prompt` requires `text` and `idempotencyKey` (UUID). It does not start an analysis run; new prompts join the normal monitoring schedule. Immediate analysis is a separate tool, `run_prompt_analysis`, and this skill does not call it.
+- `create_competitors` creates up to 25 tracked competitors. It requires `competitors` and `idempotencyKey`. Each item requires `name` and `domain`. Do not pass `category`, `size`, or `tag` unless the user confirmed a value in that field's enum (`category`: `head_to_head`, `enterprise_offering`, `unknown`; `size`: `startup`, `smb`, `enterprise`; `tag`: `head_to_head`, `enterprise_offering`, `indirect`, `adjacent`, `legacy`). Duplicate domains are skipped. If live `tools/list` does not include `create_competitors`, tell the user to add competitors in the Focala app after confirming the list, and only create prompts via `create_prompt`.
 - Do not invent brand names, competitor domains, prompt text, tags, or categories. Skip blank, header, or unparseable rows and say what you skipped.
 - Asking a question does not start a new monitoring run.
 - If a tool returns an auth error, ask the user to sign in to Focala again.
-- Do not email anyone, delete prompts in bulk, or claim tools this server does not expose.
+- Do not email anyone. Do not call `delete_prompts` unless the user explicitly asks to remove prompts and confirms the list. Do not claim tools this server does not expose.
 
 ## Steps
 
@@ -41,7 +41,7 @@ Help the user bring monitored prompts and competitors from another AI visibility
 
 5. **Apply confirmed writes only** (manage access required).
    - For each confirmed new prompt: `create_prompt` with `text`, a fresh `idempotencyKey`, and only optional fields the user confirmed. Remind them that monitoring runs on the normal schedule.
-   - For competitors: use a competitor write tool only if the server exposes one; otherwise give a short list the user can add in Focala and do not invent a write.
+   - For confirmed new competitors: call `create_competitors` with the confirmed `name` and `domain` values and one fresh `idempotencyKey`. If `tools/list` does not include `create_competitors`, give a short list the user can add in the Focala app and do not invent a write.
    - Stay under write rate limits. On conflict or duplicate errors, report the existing id and continue with the rest.
    - Do not call `update_prompt` unless the user asked to change an existing prompt and confirmed the new fields (`id`, `idempotencyKey`, `expectedUpdatedAt` from a fresh read).
 
@@ -58,4 +58,4 @@ Help the user bring monitored prompts and competitors from another AI visibility
 - **Not connected / auth error:** ask the user to reconnect at `https://app.focala.ai/api/mcp`.
 - **No write access:** deliver the normalized preview only; do not pretend prompts or competitors were created.
 - **Empty or unreadable export:** say what is missing and ask for a clearer CSV or paste; do not fabricate rows.
-- **User asks to delete old prompts or email a migration report:** those actions are not available on this server.
+- **User asks to delete old prompts:** `delete_prompts` soft-deletes them after you list the prompts and the user confirms (`promptIds` and `idempotencyKey`; `dryRun=true` previews without deleting). Do not delete as part of an import unless they asked. **Email a migration report:** email is not available on this server.

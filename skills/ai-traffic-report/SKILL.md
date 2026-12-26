@@ -1,6 +1,6 @@
 ---
 name: ai-traffic-report
-description: Use when the user asks about traffic from AI assistants or chatbots (ChatGPT, Perplexity, Gemini, Claude, Copilot and similar), AI referrals, GA4 source/medium for AI, landing pages from AI, or a combined GA4 and Google Search Console report. Do not use this for brand-mention or citation briefings.
+description: Use when the user asks about traffic from AI assistants or chatbots (ChatGPT, Perplexity, Gemini, Claude, Copilot and similar), AI referrals, GA4 source/medium for AI, landing pages from AI, or a combined GA4 and Google Search Console report on organic SEO performance. Do not use this for brand-mention or citation briefings.
 ---
 
 # GA4 and Search Console traffic-from-AI report
