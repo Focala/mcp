@@ -12,7 +12,7 @@ Canonical docs: https://app.focala.ai/docs/mcp.html
 
 | Path | Purpose |
 | --- | --- |
-| `get-started/SKILL.md` | Free AI readiness scan before sign-in; connect a workspace only if they choose, then summarize available data before deeper workflows. |
+| `get-started/SKILL.md` | Check site AI readiness, or if already connected summarize available data before deeper workflows. |
 | `weekly-pulse/SKILL.md` | Short weekly AI visibility pulse. |
 | `ai-visibility-briefing/SKILL.md` | Period AI visibility briefing (mentions, citations, trends, share vs competitors, recommended actions). |
 | `competitor-radar/SKILL.md` | Competitor movement and ranking changes on monitored prompts. |
