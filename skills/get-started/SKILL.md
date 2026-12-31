@@ -1,15 +1,15 @@
 ---
 name: get-started
-description: Use when the user just installed the Focala plugin, asks how to connect or get started with Focala for AEO, GEO, SEO or AI search visibility, or wants a first look at their workspace before a briefing or analysis. Do not use this for a full visibility briefing, competitor-gap analysis, opportunity plan, or AI-traffic report — those have their own skills.
+description: Use when the user just installed the Focala plugin, asks how to connect or get started with Focala for AEO, GEO, SEO or AI search visibility, wants to check their site or how visible they are in AI, or wants a first look at their workspace before a briefing or analysis. Do not use this for a full visibility briefing, competitor-gap analysis, opportunity plan, or AI-traffic report — those have their own skills.
 ---
 
 # Get started with Focala
 
-Help the user connect a Focala workspace and see what data is already available. Use only Focala MCP tools. One connection is one workspace.
+Help the user get a free AI readiness scan when they are not signed in, then connect a Focala workspace and see what data is already available. Use only Focala MCP tools. One connection is one workspace.
 
 ## Operating rules
 
-- Call `get_workspace_context` first, after the user is signed in.
+- When the user is not signed in, run the free scan (`check_ai_readiness`) before asking them to connect. After they are signed in, call `get_workspace_context` before other workspace tools.
 - Do not invent workspace facts, competitors, integrations, credits, or results.
 - Asking a question does not start a new monitoring run. Answers use existing workspace observations.
 - Write tools (`create_prompt`, `update_prompt`, `create_task`, `update_task`, and other write tools except `send_request_to_focala`) require manage access and an editor or admin role. If this connection is view-only, say so and do not attempt those writes. `send_request_to_focala` is available to every authenticated role, including viewers.
@@ -18,9 +18,10 @@ Help the user connect a Focala workspace and see what data is already available.
 
 ## Steps
 
-1. **Connect.** If the user is not signed in, ask them to connect their Focala account. If they will need to create or update monitored prompts or tasks, they should choose manage access during sign-in.
-2. **Workspace context.** Call `get_workspace_context`. Summarize the workspace and brand names, plan or credit details when returned, connected integrations (for example GA4 or Search Console), competitors, and any warnings. Skip fields the tool does not return.
-3. **Point to the next workflow.** Offer the matching skill instead of running a full report here:
+1. **Free scan (not signed in).** If the user is not signed in, ask for their website domain and call `check_ai_readiness` with it. Explain the score and top fixes in plain language. Deeper insights returned as locked unlock after sign-in — do not invent what they contain. Then offer to sign in to Focala, or to start a Focala trial with free credits, for AI visibility monitoring with GA4 and Search Console.
+2. **Connect.** If the user is not signed in, ask them to connect their Focala account. If they will need to create or update monitored prompts or tasks, they should choose manage access during sign-in.
+3. **Workspace context.** Call `get_workspace_context`. Summarize the workspace and brand names, plan or credit details when returned, connected integrations (for example GA4 or Search Console), competitors, and any warnings. Skip fields the tool does not return.
+4. **Point to the next workflow.** Offer the matching skill instead of running a full report here:
    - `weekly-pulse` or `ai-visibility-briefing` for a visibility overview
    - `competitor-radar`, `competitor-gap-analysis`, or `missing-prompts` for competitor and gap work
    - `engine-scorecard` for per-engine comparison
@@ -28,6 +29,6 @@ Help the user connect a Focala workspace and see what data is already available.
    - `ai-traffic-report` for GA4 and Search Console traffic
    - `launch-tracker` for a launch or campaign window
    - `migrate-from-another-tool` when importing prompts or competitors from another AI visibility tool
-4. **Docs.** Setup notes are at https://app.focala.ai/docs/mcp.html
+5. **Docs.** Setup notes are at https://app.focala.ai/docs/mcp.html
 
 Do not email anyone, delete monitored prompts in bulk, or take an action the tools do not support.

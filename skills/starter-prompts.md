@@ -25,7 +25,7 @@ Helper skills without matching MCP prompt names: `get-started`, `migrate-from-an
 
 Aligned with the skills and MCP prompts:
 
-1. Help me get started with Focala: confirm my workspace connection and summarize what data is already available. *(→ `get-started`)*
+1. Help me get started with Focala: if I'm not signed in, check my site's AI readiness, then connect my workspace and summarize what data is already available. *(→ `get-started`)*
 2. Give me a short weekly AI visibility pulse for my brand. *(→ `weekly-pulse`)*
 3. Give me a weekly AI visibility briefing for my brand: mentions, citations, trends, how I compare with competitors on monitored prompts, and what I should do next. *(→ `ai-visibility-briefing`)*
 4. How has my brand's AI visibility changed over the last 30 days, and is the observation coverage strong enough to trust the change? *(→ `ai-visibility-briefing` with a 30-day `startDate`/`endDate`)*

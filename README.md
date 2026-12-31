@@ -93,7 +93,7 @@ Customer Agent Skills and client helpers live under [`skills/`](skills/). Each s
 
 | Skill / MCP prompt | One-liner |
 | --- | --- |
-| [`get-started`](skills/get-started/SKILL.md) | Connect a workspace and summarize what data is already available for AEO, GEO and SEO work. |
+| [`get-started`](skills/get-started/SKILL.md) | Free AI readiness scan before sign-in, then connect a workspace and summarize available data for AEO, GEO and SEO work. |
 | [`weekly-pulse`](skills/weekly-pulse/SKILL.md) | Short weekly AI visibility pulse for AEO, GEO and SEO (lighter than a full briefing). |
 | [`ai-visibility-briefing`](skills/ai-visibility-briefing/SKILL.md) | Period AI search visibility briefing for AEO, GEO and SEO: mentions, citations, trends, share of voice vs competitors, next actions. |
 | [`competitor-radar`](skills/competitor-radar/SKILL.md) | Competitor movement and ranking changes on monitored prompts. |
