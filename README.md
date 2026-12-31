@@ -93,7 +93,7 @@ Customer Agent Skills and client helpers live under [`skills/`](skills/). Each s
 
 | Skill / MCP prompt | One-liner |
 | --- | --- |
-| [`get-started`](skills/get-started/SKILL.md) | Free AI readiness scan before sign-in, then connect a workspace and summarize available data for AEO, GEO and SEO work. |
+| [`get-started`](skills/get-started/SKILL.md) | Free AI readiness scan before sign-in; connect a workspace only if they choose, then summarize available data for AEO, GEO and SEO work. |
 | [`weekly-pulse`](skills/weekly-pulse/SKILL.md) | Short weekly AI visibility pulse for AEO, GEO and SEO (lighter than a full briefing). |
 | [`ai-visibility-briefing`](skills/ai-visibility-briefing/SKILL.md) | Period AI search visibility briefing for AEO, GEO and SEO: mentions, citations, trends, share of voice vs competitors, next actions. |
 | [`competitor-radar`](skills/competitor-radar/SKILL.md) | Competitor movement and ranking changes on monitored prompts. |
@@ -144,7 +144,7 @@ Available to any authorized role on the connection, except `get_integration_conn
 | `list_tasks` | Organization tasks |
 | `get_task` | One task and its current version |
 | `list_assignees` | Eligible assignees, names, and IDs |
-| `check_ai_readiness` | Free AI readiness check (may be available without a signed-in workspace when the server exposes it) |
+| `check_ai_readiness` | Free AI readiness check for a public `url` (`noauth`); may return `score`, `topFixes`, `lockedInsights`, and `unlock` |
 | `get_my_requests` | List this workspace's requests with status (`open` / `in progress` / `shipped` / `closed`) and any updates from the Focala team; optional `status` filter |
 | `get_prompt_competitor_comparison` | Per monitored prompt, brand vs tracked competitors (mentions, visibility, average position), flagging where a competitor beats you |
 | `list_discovered_competitors` | Auto-discovered competitor candidates awaiting review |

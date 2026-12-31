@@ -12,7 +12,7 @@ Canonical docs: https://app.focala.ai/docs/mcp.html
 
 | Path | Purpose |
 | --- | --- |
-| `get-started/SKILL.md` | Free AI readiness scan before sign-in, then connect a workspace and summarize available data before deeper workflows. |
+| `get-started/SKILL.md` | Free AI readiness scan before sign-in; connect a workspace only if they choose, then summarize available data before deeper workflows. |
 | `weekly-pulse/SKILL.md` | Short weekly AI visibility pulse. |
 | `ai-visibility-briefing/SKILL.md` | Period AI visibility briefing (mentions, citations, trends, share vs competitors, recommended actions). |
 | `competitor-radar/SKILL.md` | Competitor movement and ranking changes on monitored prompts. |
@@ -77,7 +77,7 @@ The prompts in `starter-prompts.md` are safe for public MCP docs and directory â
 - `get_visibility` accepts only dates, `engineIds`, `categories`, and `granularity` â€” not breakdown filters. Position fields may appear when the server returns them.
 - `get_visibility_breakdown` uses `promptIds` (array), not `promptId`.
 - `get_visibility_gaps` and `get_share_of_voice` are newer read tools; if a connection does not advertise them yet, skills skip those sections instead of inventing data.
-- `check_ai_readiness` is a free readiness check the server may expose without a signed-in workspace.
+- `check_ai_readiness` is a free readiness check (`noauth`) with required input `url` (public http(s) URL or bare domain). Response may include `score`, `topFixes`, `lockedInsights`, and `unlock`.
 - On `get_competitors`, row `key` is returned and passed back as `detailKey`.
 - `get_sources` compare mode rejects `topicIds` / `tag` (and other mode-gated fields).
 - `list_content` has no `contentId`; pass the GUID to `get_content_performance`.

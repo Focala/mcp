@@ -5,11 +5,13 @@ description: Use when the user just installed the Focala plugin, asks how to con
 
 # Get started with Focala
 
-Help the user get a free AI readiness scan when they are not signed in, then connect a Focala workspace and see what data is already available. Use only Focala MCP tools. One connection is one workspace.
+Help unsigned-in users run a free AI readiness scan, then connect a Focala workspace only if they choose to. If they are already signed in, summarize the workspace and point to the next workflow. Use only Focala MCP tools. One connection is one workspace.
 
 ## Operating rules
 
-- When the user is not signed in, run the free scan (`check_ai_readiness`) before asking them to connect. After they are signed in, call `get_workspace_context` before other workspace tools.
+- Treat the user as signed in only when they already connected in this conversation, or when an auth-required Focala tool has already succeeded. Do not guess from install state or client UI.
+- While they are not signed in, call only `check_ai_readiness`. Never call auth-required tools such as `get_workspace_context` before they choose to sign in (in Claude that triggers the sign-in prompt).
+- After they are signed in, call `get_workspace_context` before other workspace tools.
 - Do not invent workspace facts, competitors, integrations, credits, or results.
 - Asking a question does not start a new monitoring run. Answers use existing workspace observations.
 - Write tools (`create_prompt`, `update_prompt`, `create_task`, `update_task`, and other write tools except `send_request_to_focala`) require manage access and an editor or admin role. If this connection is view-only, say so and do not attempt those writes. `send_request_to_focala` is available to every authenticated role, including viewers.
@@ -18,9 +20,9 @@ Help the user get a free AI readiness scan when they are not signed in, then con
 
 ## Steps
 
-1. **Free scan (not signed in).** If the user is not signed in, ask for their website domain and call `check_ai_readiness` with it. Explain the score and top fixes in plain language. Deeper insights returned as locked unlock after sign-in — do not invent what they contain. Then offer to sign in to Focala, or to start a Focala trial with free credits, for AI visibility monitoring with GA4 and Search Console.
-2. **Connect.** If the user is not signed in, ask them to connect their Focala account. If they will need to create or update monitored prompts or tasks, they should choose manage access during sign-in.
-3. **Workspace context.** Call `get_workspace_context`. Summarize the workspace and brand names, plan or credit details when returned, connected integrations (for example GA4 or Search Console), competitors, and any warnings. Skip fields the tool does not return.
+1. **Free scan (not signed in).** If the user is not signed in, ask for a public website URL or domain and call `check_ai_readiness` with required input `url` set to that value. Explain `score` and `topFixes` in plain language. If the response includes `lockedInsights` or `unlock`, name only the titles and notes the tool returned; do not invent locked contents. Then offer to sign in to Focala, or to start a Focala trial with free credits, for AI visibility monitoring with GA4 and Search Console. If they decline, stop here with no pressure to connect.
+2. **Connect (only if they accept).** Ask them to connect their Focala account. If they will need to create or update monitored prompts or tasks, they should choose manage access during sign-in.
+3. **Workspace context.** Once signed in, call `get_workspace_context`. Summarize the workspace and brand names, plan or credit details when returned, connected integrations (for example GA4 or Search Console), competitors, and any warnings. Skip fields the tool does not return.
 4. **Point to the next workflow.** Offer the matching skill instead of running a full report here:
    - `weekly-pulse` or `ai-visibility-briefing` for a visibility overview
    - `competitor-radar`, `competitor-gap-analysis`, or `missing-prompts` for competitor and gap work
